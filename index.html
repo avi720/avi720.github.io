@@ -144,6 +144,36 @@
     .repo .sub{white-space:normal}
     .stack{justify-content:flex-start}
   }
+
+  /* ---------- presentations ---------- */
+  #decks{border-top:none; padding-top:0}
+  .decks{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .deck{position:relative; display:flex; flex-direction:column; background:var(--panel); border:1px solid var(--line);
+    border-radius:var(--radius); overflow:hidden; color:var(--text); transition:.18s}
+  .deck:hover{border-color:var(--accent); transform:translateY(-2px); text-decoration:none}
+  .deck .thumb{aspect-ratio:16/9; position:relative; overflow:hidden; border-bottom:1px solid var(--line)}
+  .deck .body{padding:16px 18px 18px}
+  .deck h3{margin:0 0 4px; font-size:19px}
+  .deck p{margin:0 0 12px; color:var(--muted); font-size:15px; line-height:1.6}
+  .deck .go{font-weight:700; color:var(--accent); font-size:15px}
+  .deck .tag{position:absolute; top:10px; left:10px; font-family:var(--mono); font-size:11px; padding:2px 8px; border-radius:999px;
+    background:rgba(0,0,0,.55); color:#f0b27a; border:1px solid rgba(240,178,122,.4)}
+  /* film thumb: a night city with a drone */
+  .t-film{background:radial-gradient(120% 90% at 30% 10%,#1d2a2c,#0b1012 70%)}
+  .t-film i{position:absolute; bottom:12%; width:9%; background:repeating-linear-gradient(#131a19 0 6px,#e3a865 6px 9px,#131a19 9px 14px); border:1px solid #24302d}
+  .t-film i:nth-child(1){left:8%; height:34%} .t-film i:nth-child(2){left:20%; height:52%} .t-film i:nth-child(3){left:32%; height:63%}
+  .t-film i:nth-child(4){left:44%; height:78%} .t-film i:nth-child(5){left:58%; height:22%} .t-film i:nth-child(6){left:70%; height:25%}
+  .t-film b{position:absolute; left:0; right:0; bottom:12%; height:2px; background:#a6e35f; box-shadow:0 0 10px #a6e35f}
+  .t-film u{position:absolute; top:16%; right:14%; width:16%; height:5%; border-radius:4px; background:#d48b50; animation:hover 3s ease-in-out infinite}
+  @keyframes hover{50%{transform:translateY(-8px) rotate(-3deg)}}
+  /* slides thumb: a deck with a chart */
+  .t-slides{background:linear-gradient(160deg,#151b24,#0c1016); display:grid; place-items:center}
+  .t-slides .s{width:74%; aspect-ratio:16/9; background:#111722; border:1px solid #2a3344; border-radius:6px; position:relative; box-shadow:10px 10px 0 -2px #0d121a,10px 10px 0 -1px #2a3344}
+  .t-slides .s::before{content:""; position:absolute; top:14%; right:8%; width:46%; height:9%; background:#e6ebf4; border-radius:3px; opacity:.85}
+  .t-slides .s::after{content:""; position:absolute; left:8%; right:8%; bottom:14%; height:48%;
+    background:linear-gradient(90deg,#58d4ff 0 9%,transparent 9% 13%,#7c8cff 13% 22%,transparent 22% 26%,#58d4ff 26% 35%,transparent 35% 39%,#d48b50 39% 48%,transparent 48% 52%,#58d4ff 52% 61%,transparent 61% 65%,#7c8cff 65% 74%,transparent 74% 78%,#d48b50 78% 87%,transparent 87%);
+    clip-path:polygon(0 70%,13% 70%,13% 40%,26% 40%,26% 55%,39% 55%,39% 15%,52% 15%,52% 45%,65% 45%,65% 25%,78% 25%,78% 0,87% 0,87% 100%,0 100%)}
+  @media (max-width:620px){.decks{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -156,11 +186,26 @@
     <p class="tagline">מפתח Full-stack שבונה <em>כלים מבוססי נתונים</em> — <span class="ltr">Next.js</span>, <span class="ltr">Python</span>, אוטומציה פיננסית.</p>
     <p class="meta">שחררתי SaaS בתשלום שמסנכרן נתוני ברוקר אמיתיים, ואפליקציית קהילה.</p>
     <div class="cta">
-      <a class="btn primary" href="#projects">לעבודות</a>
+      <a class="btn primary" href="#decks">למצגות</a>
+      <a class="btn" href="#projects">לעבודות</a>
       <a class="btn" href="https://github.com/avi720" rel="me">GitHub</a>
       <a class="btn" href="#contact">יצירת קשר</a>
     </div>
   </header>
+
+  <section id="decks">
+    <h2>מי אני, בשתי דרכים — בחרו איך לראות</h2>
+    <div class="decks">
+      <a class="deck" href="deck/film.html">
+        <div class="thumb t-film"><i></i><i></i><i></i><i></i><i></i><i></i><b></b><u></u><span class="tag">חדש · אינטראקטיבי</span></div>
+        <div class="body"><h3>סרט נע</h3><p>עולם אחד רציף: מצלמה שנעה מרחפן, דרך פיזיקה ומודיעין, אל עיר של פרויקטים. לחיצה מקדמת, והכל אפשר לגעת בו.</p><span class="go">לצפייה בסרט ←</span></div>
+      </a>
+      <a class="deck" href="deck/slides.html">
+        <div class="thumb t-slides"><div class="s"></div></div>
+        <div class="body"><h3>מצגת קלאסית</h3><p>אותו סיפור כשקפים: נתונים, גרפים, ניסויים חיים ופרויקט אחר פרויקט. ניווט במקלדת או בלחיצה.</p><span class="go">למצגת ←</span></div>
+      </a>
+    </div>
+  </section>
 
   <section id="about">
     <h2>קצת עליי</h2>
